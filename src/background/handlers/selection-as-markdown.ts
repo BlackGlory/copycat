@@ -13,21 +13,25 @@ export const commandSelectionAsMarkdown: CommandHandler = async (info, tab) => {
 
     if (baseURL) {
       const config = await getConfig()
-      const client = createTabClient<IFrameAPI>({
+      const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
         tabId: tab.id
       , frameId: info.frameId
       })
 
-      const html = await client.getSelectionHTML()
-      if (isntNull(html)) {
-        return plainText(
-          await pipeAsync(
-            html
-          , offscreen.sanitizeHTML
-          , html => offscreen.formatURLsInHTML(html, baseURL, config.url)
-          , html => offscreen.convertHTMLToMarkdown(html, config.markdown)
+      try {
+        const html = await tabClient.getSelectionHTML()
+        if (isntNull(html)) {
+          return plainText(
+            await pipeAsync(
+              html
+            , offscreen.sanitizeHTML
+            , html => offscreen.formatURLsInHTML(html, baseURL, config.url)
+            , html => offscreen.convertHTMLToMarkdown(html, config.markdown)
+            )
           )
-        )
+        }
+      } finally {
+        closeTabClient()
       }
     }
   }

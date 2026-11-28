@@ -6,14 +6,18 @@ import { isntNull, isntUndefined } from '@blackglory/prelude'
 
 export const commandSelectionAsPlainText: CommandHandler = async (info, tab) => {
   if (isntUndefined(tab.id)) {
-    const tabClient = createTabClient<IFrameAPI>({
+    const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
       tabId: tab.id
     , frameId: info.frameId
     })
 
-    const text = await tabClient.getSelectionText()
-    if (isntNull(text)) {
-      return plainText(text)
+    try {
+      const text = await tabClient.getSelectionText()
+      if (isntNull(text)) {
+        return plainText(text)
+      }
+    } finally {
+      closeTabClient()
     }
   }
 }

@@ -14,21 +14,26 @@ export const commandSelectionAsBBCode: CommandHandler = async (info, tab) => {
 
     if (baseURL) {
       const config = await getConfig()
-      const tabClient = createTabClient<IFrameAPI>({
+      const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
         tabId: tab.id
       , frameId: info.frameId
       })
-      const html = await tabClient.getSelectionHTML()
 
-      return plainText(
-        await pipeAsync(
-          html
-        , offscreen.sanitizeHTML
-        , html => offscreen.formatURLsInHTML(html, baseURL, config.url)
-        , formatHTML
-        , convertHTMLToBBCode
+      try {
+        const html = await tabClient.getSelectionHTML()
+
+        return plainText(
+          await pipeAsync(
+            html
+          , offscreen.sanitizeHTML
+          , html => offscreen.formatURLsInHTML(html, baseURL, config.url)
+          , formatHTML
+          , convertHTMLToBBCode
+          )
         )
-      )
+      } finally {
+        closeTabClient()
+      }
     }
   }
 }

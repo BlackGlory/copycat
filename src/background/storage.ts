@@ -16,8 +16,10 @@ import {
 , MarkdownStrong
 } from '@src/contract.js'
 import { updateMenu } from './menu.js'
+import { ToStruct } from 'hotypes'
+import { assert } from '@blackglory/prelude'
 
-const storage = new LocalStorage<IStorage>()
+const storage = new LocalStorage<ToStruct<IStorage>>()
 
 export async function initStorage(): Promise<void> {
   await initConfig()
@@ -134,7 +136,10 @@ async function initMenu(): Promise<void> {
 }
 
 export async function getConfig(): Promise<IConfigStore> {
-  return await storage.getItem(StorageItemKey.Config)
+  const config = await storage.getItem(StorageItemKey.Config)
+  assert(config)
+
+  return config
 }
 
 export async function setConfig(config: IConfigStore): Promise<null> {
@@ -144,7 +149,10 @@ export async function setConfig(config: IConfigStore): Promise<null> {
 }
 
 export async function getMenu(): Promise<IMenuStore> {
-  return await storage.getItem(StorageItemKey.Menu)
+  const menu = await storage.getItem(StorageItemKey.Menu)
+  assert(menu)
+
+  return menu
 }
 
 export async function setMenu(menu: IMenuStore): Promise<null> {

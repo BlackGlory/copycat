@@ -6,12 +6,17 @@ import { isntUndefined } from 'extra-utils'
 
 export const commandSelectionAsJSON: CommandHandler = async (info, tab) => {
   if (isntUndefined(tab.id)) {
-    const tabClient = createTabClient<IFrameAPI>({
+    const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
       tabId: tab.id
     , frameId: info.frameId
     })
-    const text = await tabClient.getSelectionText()
 
-    return plainText(JSON.stringify((text)))
+    try {
+      const text = await tabClient.getSelectionText()
+
+      return plainText(JSON.stringify((text)))
+    } finally {
+      closeTabClient()
+    }
   }
 }

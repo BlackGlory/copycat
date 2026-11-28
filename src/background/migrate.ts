@@ -2,6 +2,8 @@ import { pipeAsync } from 'extra-utils'
 import { createMigration } from 'extra-semver'
 import { LocalStorage } from 'extra-webextension'
 import { produce } from 'immer'
+import { ToStruct } from 'hotypes'
+import { assert } from '@blackglory/prelude'
 
 export async function migrate(previousVersion: string): Promise<void> {
   await pipeAsync(
@@ -121,7 +123,7 @@ export async function migrate(previousVersion: string): Promise<void> {
       , Decode
       }
 
-      const storage = new LocalStorage<IStorage>()
+      const storage = new LocalStorage<ToStruct<IStorage>>()
 
       await initConfig()
       await initMenu()
@@ -348,8 +350,9 @@ export async function migrate(previousVersion: string): Promise<void> {
         attributes: string
       }
 
-      const storage = new LocalStorage<IStorage>()
+      const storage = new LocalStorage<ToStruct<IStorage>>()
       const oldConfig = await storage.getItem(StorageItemKey.Config)
+      assert(oldConfig)
       const newConfig = produce(oldConfig, config => {
         config.html.formatHTML = true
       })
@@ -471,8 +474,9 @@ export async function migrate(previousVersion: string): Promise<void> {
         attributes: string
       }
 
-      const storage = new LocalStorage<IStorage>()
+      const storage = new LocalStorage<ToStruct<IStorage>>()
       const oldMenu = await storage.getItem(StorageItemKey.Menu)
+      assert(oldMenu)
       const newMenu = produce(oldMenu, menu => {
         const page = menu.find(x => x.context === MenuContext.Page)
         page?.items.unshift({ id: 'commandTabTitle', visible: true })

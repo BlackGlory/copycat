@@ -13,13 +13,18 @@ export const commandFrameLinkAsOrgMode: CommandHandler = async (info, tab) => {
     const url = formatURL(info.frameUrl, info.frameUrl, config.url)
 
     if (isntUndefined(tab.id) && tab.url) {
-      const tabClient = createTabClient<IFrameAPI>({
+      const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
         tabId: tab.id
       , frameId: info.frameId
       })
-      const title = await tabClient.getDocumentTitle()
 
-      return plainText(createOrgModeLink(url, title))
+      try {
+        const title = await tabClient.getDocumentTitle()
+
+        return plainText(createOrgModeLink(url, title))
+      } finally {
+        closeTabClient()
+      }
     } else {
       return plainText(createOrgModeLink(url, tab.title))
     }

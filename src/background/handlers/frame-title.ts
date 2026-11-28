@@ -7,13 +7,18 @@ import { isntUndefined } from 'extra-utils'
 export const commandFrameTitle: CommandHandler = async (info, tab) => {
   if (info.frameUrl) {
     if (isntUndefined(tab.id) && tab.url) {
-      const tabClient = createTabClient<IFrameAPI>({
+      const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
         tabId: tab.id
       , frameId: info.frameId
       })
-      const title = await tabClient.getDocumentTitle()
 
-      return plainText(title)
+      try {
+        const title = await tabClient.getDocumentTitle()
+
+        return plainText(title)
+      } finally {
+        closeTabClient()
+      }
     }
   }
 }

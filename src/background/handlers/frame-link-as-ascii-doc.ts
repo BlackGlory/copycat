@@ -13,13 +13,18 @@ export const commandFrameLinkAsAsciiDoc: CommandHandler = async (info, tab) => {
     const url = formatURL(info.frameUrl, info.frameUrl, config.url)
 
     if (isntUndefined(tab.id) && tab.url) {
-      const tabClient = createTabClient<IFrameAPI>({
+      const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
         tabId: tab.id
       , frameId: info.frameId
       })
-      const title = await tabClient.getDocumentTitle()
 
-      return plainText(createAsciiDocLink(url, title))
+      try {
+        const title = await tabClient.getDocumentTitle()
+
+        return plainText(createAsciiDocLink(url, title))
+      } finally {
+        closeTabClient()
+      }
     } else {
       return plainText(createAsciiDocLink(url, tab.title))
     }

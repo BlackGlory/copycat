@@ -20,10 +20,16 @@ export async function getActiveElementTextContent(
   tabId: number
 , frameId?: number
 ): Promise<string> {
-  const tabClient = createTabClient<IFrameAPI>({ tabId, frameId })
+  const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
+    tabId
+  , frameId
+  })
 
-  const text = await tabClient.getActiveElementTextContent()
-
-  return text
-      ?? ''
+  try {
+    const text = await tabClient.getActiveElementTextContent()
+    return text
+        ?? ''
+  } finally {
+    closeTabClient()
+  }
 }

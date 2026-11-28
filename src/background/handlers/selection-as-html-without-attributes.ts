@@ -9,22 +9,27 @@ import { getConfig } from '@background/storage.js'
 
 export const commandSelectionAsHTMLWithoutAttributes: CommandHandler = async (info, tab) => {
   if (isntUndefined(tab.id)) {
-    const tabClient = createTabClient<IFrameAPI>({
+    const config = await getConfig()
+    const [tabClient, closeTabClient] = createTabClient<IFrameAPI>({
       tabId: tab.id
     , frameId: info.frameId
     })
-    const config = await getConfig()
-    const html = await tabClient.getSelectionHTML()
 
-    return plainText(
-      await pipeAsync(
-        html
-      , offscreen.sanitizeHTML
-      , offscreen.cleanAllHTMLAttributes
-      , html => config.html.formatHTML
-              ? formatHTML(html)
-              : html
+    try {
+      const html = await tabClient.getSelectionHTML()
+
+      return plainText(
+        await pipeAsync(
+          html
+        , offscreen.sanitizeHTML
+        , offscreen.cleanAllHTMLAttributes
+        , html => config.html.formatHTML
+                ? formatHTML(html)
+                : html
+        )
       )
-    )
+    } finally {
+      closeTabClient()
+    }
   }
 }
