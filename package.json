@@ -46,6 +46,7 @@
     "postcss-loader": "^7.3.3",
     "style-loader": "^3.3.3",
     "tailwindcss": "^3.4.0",
+    "terser-webpack-plugin": "^5.6.1",
     "ts-loader": "^9.5.1",
     "ts-patch": "^3.1.1",
     "tsconfig-paths-webpack-plugin": "^4.1.0",
@@ -90,5 +91,9 @@
     "unified": "^11.0.4",
     "urijs": "^1.19.11",
     "url-operator": "^0.3.2"
+  },
+  "allowScripts": {
+    "husky@4.3.8": true,
+    "esbuild@0.21.5": true
   }
 }
