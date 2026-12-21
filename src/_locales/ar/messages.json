@@ -1,0 +1,221 @@
+{
+  "extensionName": {
+    "message": "Copycat"
+  }
+, "extensionDescription": {
+    "message": "انسخ محتوى الويب بقوة لم تعهدها من قبل."
+  }
+, "extensionActionTitle": {
+    "message": "خيارات Copycat"
+  }
+, "commandTabTitle": {
+    "message": "عنوان علامة التبويب"
+  }
+, "commandTabLinkAsPlainText": {
+    "message": "رابط علامة التبويب ← نص عادي"
+  }
+, "commandTabLinkAsRichText": {
+    "message": "رابط علامة التبويب ← نص منسَّق"
+  }
+, "commandTabLinkAsHTML": {
+    "message": "رابط علامة التبويب ← HTML"
+  }
+, "commandTabLinkAsMarkdown": {
+    "message": "رابط علامة التبويب ← Markdown"
+  }
+, "commandTabLinkAsOrgMode": {
+    "message": "رابط علامة التبويب ← Org-Mode"
+  }
+, "commandTabLinkAsAsciiDoc": {
+    "message": "رابط علامة التبويب ← AsciiDoc"
+  }
+, "commandTabLinkAsBBCode": {
+    "message": "رابط علامة التبويب ← BBCode"
+  }
+, "commandFrameTitle": {
+    "message": "عنوان الإطار"
+  }
+, "commandFrameLinkAsPlainText": {
+    "message": "رابط الإطار ← نص عادي"
+  }
+, "commandFrameLinkAsRichText": {
+    "message": "رابط الإطار ← نص منسَّق"
+  }
+, "commandFrameLinkAsHTML": {
+    "message": "رابط الإطار ← HTML"
+  }
+, "commandFrameLinkAsMarkdown": {
+    "message": "رابط الإطار ← Markdown"
+  }
+, "commandFrameLinkAsOrgMode": {
+    "message": "رابط الإطار ← Org-Mode"
+  }
+, "commandFrameLinkAsAsciiDoc": {
+    "message": "رابط الإطار ← AsciiDoc"
+  }
+, "commandFrameLinkAsBBCode": {
+    "message": "رابط الإطار ← BBCode"
+  }
+, "commandLinkText": {
+    "message": "نص الرابط"
+  }
+, "commandLinkAsPlainText": {
+    "message": "الرابط ← نص عادي"
+  }
+, "commandLinkAsRichText": {
+    "message": "الرابط ← نص منسَّق"
+  }
+, "commandLinkAsHTML": {
+    "message": "الرابط ← HTML"
+  }
+, "commandLinkAsMarkdown": {
+    "message": "الرابط ← Markdown"
+  }
+, "commandLinkAsOrgMode": {
+    "message": "الرابط ← Org-Mode"
+  }
+, "commandLinkAsAsciiDoc": {
+    "message": "الرابط ← AsciiDoc"
+  }
+, "commandLinkAsBBCode": {
+    "message": "الرابط ← BBCode"
+  }
+, "commandSelectionAsPlainText": {
+    "message": "التحديد ← نص عادي"
+  }
+, "commandSelectionAsConcatenatedPlainText": {
+    "message": "التحديد ← نص عادي مدمج"
+  }
+, "commandSelectionAsJSON": {
+    "message": "التحديد ← JSON"
+  }
+, "commandSelectionAsMarkdown": {
+    "message": "التحديد ← Markdown"
+  }
+, "commandSelectionAsHTML": {
+    "message": "التحديد ← HTML"
+  }
+, "commandSelectionAsHTMLWithoutAttributes": {
+    "message": "التحديد ← HTML بدون سمات"
+  }
+, "commandSelectionAsCleanHTML": {
+    "message": "التحديد ← HTML نظيف يحدده المستخدم"
+  }
+, "commandSelectionAsBBCode": {
+    "message": "التحديد ← BBCode"
+  }
+, "commandImageAsHTML": {
+    "message": "الصورة ← HTML"
+  }
+, "commandImageAsMarkdown": {
+    "message": "الصورة ← Markdown"
+  }
+, "commandImageAsBBCode": {
+    "message": "الصورة ← BBCode"
+  }
+, "commandImageAsDataURL": {
+    "message": "الصورة ← Data URL"
+  }
+, "commandAudioAsHTML": {
+    "message": "الصوت ← HTML"
+  }
+, "commandVideoAsHTML": {
+    "message": "الفيديو ← HTML"
+  }
+, "headingConfig": {
+    "message": "الإعدادات"
+  }
+, "headingURLConfig": {
+    "message": "إعدادات الروابط"
+  }
+, "labelURLFormat": {
+    "message": "صيغة الرابط"
+  }
+, "selectOriginalURL": {
+    "message": "ترك الروابط كما هي"
+  }
+, "selectAbsoluteURL": {
+    "message": "استخدام الروابط المطلقة قدر الإمكان"
+  }
+, "selectRelativeURL": {
+    "message": "استخدام الروابط النسبية قدر الإمكان"
+  }
+, "selectRootRelativeURL": {
+    "message": "استخدام الروابط النسبية إلى الجذر قدر الإمكان"
+  }
+, "labelURLEncoding": {
+    "message": "ترميز الروابط"
+  }
+, "selectEncodeURL": {
+    "message": "ترميز الروابط دائمًا"
+  }
+, "selectDecodeURL": {
+    "message": "فك ترميز الروابط دائمًا"
+  }
+, "headingMarkdownConfig": {
+    "message": "إعدادات Markdown"
+  }
+, "labelMarkdownEmphasis": {
+    "message": "التشديد (مائل)"
+  }
+, "labelMarkdownStrong": {
+    "message": "التوكيد (غامق)"
+  }
+, "labelMarkdownBulletUnordered": {
+    "message": "رموز عناصر القوائم غير المرتبة"
+  }
+, "labelMarkdownBulletOrdered": {
+    "message": "رموز عناصر القوائم المرتبة"
+  }
+, "labelMarkdownIndention": {
+    "message": "إزاحة محتوى عناصر القوائم"
+  }
+, "labelMarkdownThematicBreak": {
+    "message": "الفواصل الموضوعية"
+  }
+, "labelMarkdownFence": {
+    "message": "الشيفرة المسوَّرة"
+  }
+, "headingHTMLConfig": {
+    "message": "إعدادات HTML"
+  }
+, "labelFormatHTML": {
+    "message": "تنسيق HTML"
+  }
+, "headingCleanHTMLAllowlist": {
+    "message": "قائمة السماح لـ HTML النظيف"
+  }
+, "buttonCreateItem": {
+    "message": "إنشاء عنصر"
+  }
+, "labelElements": {
+    "message": "أسماء عناصر HTML مفصولة بـ «,»"
+  }
+, "labelAttributes": {
+    "message": "أسماء سمات HTML مفصولة بـ «,»"
+  }
+, "headingMenu": {
+    "message": "القائمة"
+  }
+, "menuContextPage": {
+    "message": "علامة التبويب"
+  }
+, "menuContextFrame": {
+    "message": "الإطار"
+  }
+, "menuContextLink": {
+    "message": "الرابط"
+  }
+, "menuContextSelection": {
+    "message": "التحديد"
+  }
+, "menuContextImage": {
+    "message": "الصورة"
+  }
+, "menuContextVideo": {
+    "message": "الفيديو"
+  }
+, "menuContextAudio": {
+    "message": "الصوت"
+  }
+}
